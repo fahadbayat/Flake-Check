@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flakecheck"
+version = "0.1.0"
+description = "Finds flaky pytest tests by rerunning, shuffling and rechecking them alone"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pytest", "pytest-randomly"]
+
+[project.scripts]
+flakecheck = "flakecheck.cli:main"
+
+[tool.setuptools]
+packages = ["flakecheck"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
